@@ -9,11 +9,11 @@ const main = async () => {
   const page = await context.newPage();
 
   // visit detection site
-  await page.goto("https://deviceandbrowserinfo.com/are_you_a_bot");
+  await page.goto("https://browserleaks.com/webgl");
   await page.waitForTimeout(8000);
 
   await page.screenshot({
-    path: "02.passright-detection-areyouabot.png",
+    path: "02.passright-detection-webgl.png",
     fullPage: true,
   });
 
