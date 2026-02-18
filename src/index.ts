@@ -9,11 +9,13 @@ const main = async () => {
   const page = await context.newPage();
 
   // visit detection site
-  await page.goto("https://browserleaks.com/webgl");
+  await page.goto(
+    "https://www.reddit.com/r/gameofthrones/comments/1r066pv/hi_rgameofthrones_im_ira_parker_the_showrunner_of/",
+  );
   await page.waitForTimeout(8000);
 
   await page.screenshot({
-    path: "02.passright-detection-webgl.png",
+    path: "test-screenshots/02.passright-detection-reddit.png",
     fullPage: true,
   });
 
