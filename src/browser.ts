@@ -5,6 +5,7 @@ import {
   type Page,
 } from "playwright";
 import type { PassrightContextOptions, PassrightLaunchOptions } from "./types";
+import { antiDetectionChromeSwitches } from "./patches/chromium-switches";
 
 export class PassrightBrowser {
   private browser: Browser;
@@ -26,9 +27,13 @@ export class PassrightBrowser {
       ...playwrightOptions
     } = options;
 
-    // TODO: add: chromium
-    // TODO: add: --disable-blink-features=AutomationControlled
     // TODO: add: --headless=new forcing
+
+    if (stealth) {
+      playwrightOptions.args = antiDetectionChromeSwitches(
+        playwrightOptions.args,
+      );
+    }
 
     const browser = await chromium.launch(playwrightOptions);
     return new PassrightBrowser(browser, options);
