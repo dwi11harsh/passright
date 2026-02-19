@@ -5,7 +5,7 @@ import {
   type Page,
 } from "playwright";
 import type { PassrightContextOptions, PassrightLaunchOptions } from "./types";
-import { antiDetectionChromeSwitches } from "./patches/chromium-switches";
+import { antiDetectionChromeSwitches } from "./patches/1.chromium-switches";
 
 export class PassrightBrowser {
   private browser: Browser;
