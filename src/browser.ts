@@ -6,6 +6,7 @@ import {
 } from "playwright";
 import type { PassrightContextOptions, PassrightLaunchOptions } from "./types";
 import { antiDetectionChromeSwitches } from "./patches/1.chromium-switches";
+import { forceNewHeadlessMode } from "./patches/2.headless-mode";
 
 export class PassrightBrowser {
   private browser: Browser;
@@ -27,12 +28,11 @@ export class PassrightBrowser {
       ...playwrightOptions
     } = options;
 
-    // TODO: add: --headless=new forcing
-
     if (stealth) {
       playwrightOptions.args = antiDetectionChromeSwitches(
         playwrightOptions.args,
       );
+      playwrightOptions.args = forceNewHeadlessMode(playwrightOptions.args);
     }
 
     const browser = await chromium.launch(playwrightOptions);
