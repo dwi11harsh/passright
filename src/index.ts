@@ -7,16 +7,16 @@ interface LinksArrayInterface {
 
 const TEST_LINKS_ARRAY: LinksArrayInterface[] = [
   {
+    name: "AreYouHeadless",
+    link: "https://arh.antoinevastel.com/bots/areyouheadless",
+  },
+  {
     name: "SannySoft",
     link: "https://bot.sannysoft.com",
   },
   {
     name: "AreYouABot",
     link: "https://deviceandbrowserinfo.com/are_you_a_bot",
-  },
-  {
-    name: "AreYouHeadless",
-    link: "https://arh.antoinevastel.com/bots/areyouheadless",
   },
   {
     name: "Webgl",
