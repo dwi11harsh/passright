@@ -36,20 +36,24 @@ const main = async () => {
   const context = await browser.newContext();
   const page = await context.newPage();
 
-  const currLink = TEST_LINKS_ARRAY[4];
-  // visit detection site
-  await page.goto(currLink?.link!);
-  await page.waitForTimeout(3000);
+  console.log("<TESTS>");
+  for (let i = 0; i < TEST_LINKS_ARRAY.length; i++) {
+    let currLink = TEST_LINKS_ARRAY[i];
+    // visit detection site
+    await page.goto(currLink?.link!);
+    await page.waitForTimeout(3000);
 
-  await page.screenshot({
-    path: `test-screenshots/03.passright-detection-${currLink?.name}.png`,
-    fullPage: true,
-  });
+    await page.screenshot({
+      path: `test-screenshots/04.passright-detection-${currLink?.name}.png`,
+      fullPage: true,
+    });
 
-  const webdriverValue = await page.evaluate(
-    () => (navigator as any).webdriver,
-  );
-  console.log(`navigator.webdriver = ${webdriverValue}`);
+    const webdriverValue = await page.evaluate(
+      () => (navigator as any).webdriver,
+    );
+    console.log(`navigator.webdriver = ${webdriverValue}`);
+  }
+  console.log("</TESTS>");
 
   await browser.close();
 };
