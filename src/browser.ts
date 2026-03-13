@@ -4,19 +4,25 @@ import {
   type BrowserContext,
   type Page,
 } from "playwright";
+import { antiDetectionChromeSwitches } from "./patches/1.chromium-switches";
+import { forceNewHeadlessMode } from "./patches/2.headless-mode";
 import type { PassrightContextOptions, PassrightLaunchOptions } from "./types";
 
 export class PassrightBrowser {
   private browser: Browser;
   private options: PassrightLaunchOptions;
 
-  /** PassrightBrowser wraps Playwright's Browser with stealth capabilities */
+  /**
+   * PassrightBrowser wraps Playwright's Browser with stealth capabilities
+   */
   private constructor(browser: Browser, options: PassrightLaunchOptions) {
     this.browser = browser;
     this.options = options;
   }
 
-  /** Launch a stealth browser instance */
+  /**
+   * Launch a stealth browser instance
+   */
   static launch = async (
     options: PassrightLaunchOptions = {},
   ): Promise<PassrightBrowser> => {
@@ -26,15 +32,26 @@ export class PassrightBrowser {
       ...playwrightOptions
     } = options;
 
-    // TODO: add: chromium
-    // TODO: add: --disable-blink-features=AutomationControlled
-    // TODO: add: --headless=new forcing
+    playwrightOptions.args = playwrightOptions.args || [];
+
+    if (stealth) {
+      playwrightOptions.args = antiDetectionChromeSwitches(
+        playwrightOptions.args,
+      );
+
+      if (playwrightOptions.headless !== false) {
+        playwrightOptions.headless = false;
+        playwrightOptions.args = forceNewHeadlessMode(playwrightOptions.args);
+      }
+    }
 
     const browser = await chromium.launch(playwrightOptions);
     return new PassrightBrowser(browser, options);
   };
 
-  /** Create new browser context with stealth settings applied */
+  /**
+   * Create new browser context with stealth settings applied
+   */
   newContext = async (
     options: PassrightContextOptions = {},
   ): Promise<BrowserContext> => {
@@ -47,13 +64,17 @@ export class PassrightBrowser {
     return context;
   };
 
-  /** Create a new page in default context */
+  /**
+   * Create a new page in default context
+   */
   newPage = async (options: PassrightContextOptions = {}): Promise<Page> => {
     const context = await this.newContext(options);
     return context.newPage();
   };
 
-  /** close the browser */
+  /**
+   * close the browser
+   */
   close = async (): Promise<void> => {
     await this.browser.close();
   };
