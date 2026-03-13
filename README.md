@@ -3,7 +3,7 @@
 A learning journey where I try to implement a firewall-bypass program to bypass most WAFs using browser automation tool (Playwright).
 
 ```
-firewall-bypass/
+passright/
 ├── src/
 │   ├── index.ts              # Main entry point
 │   ├── browser.ts            # PassrightBrowser class
